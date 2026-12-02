@@ -41,8 +41,8 @@
       <create qname="book">
         <field name="library-book-ID" type="xs:string" match="@id"/>
         <field name="library-book-type" type="xs:string" match="@type"/>
-        <field name="library-book-Author" type="xs:string" match="module/author/@sort"/>
-        <field name="library-book-Title" type="xs:string" match="module/title/@sort"/>
+        <field name="library-book-Author" type="xs:string" match="module/author/@sort" case="no"/>
+        <field name="library-book-Title" type="xs:string" match="module/title/@sort" case="no"/>
         <field name="library-book-Date" type="xs:string" match="module/date"/>
         <field name="library-book-Place" type="xs:string" match="module/place"/>
         <field name="library-book-inscription" type="xs:string" match="module/inscription"/>

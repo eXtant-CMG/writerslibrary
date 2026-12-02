@@ -189,7 +189,7 @@ declare function library-browse:getEntries($node as node(), $model as map(*)){
            let $secondarySort := $result/module[@type='bibl']/author[1]/data(@sort)
            let $bookID := $result/data(@id)
            let $imgUrlContext := <static-context><variable name="result">{$result}</variable></static-context>
-           order by $sortString, $secondarySort
+           order by lower-case($sortString), lower-case($secondarySort)
            
            return
                 <div class="{if ($result/data(@type) eq "SL") then "entryEL entrySL" else "entryEL"}">

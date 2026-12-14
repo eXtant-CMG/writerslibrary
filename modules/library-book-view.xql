@@ -195,7 +195,7 @@ if (util:eval-with-context($pathToFirstImage,$imgUrlContext,false()) ne "") then
       </div><!-- /imagecontainer -->
       <p id="factext">
         <a id="prev" class="faclink" href="{$imageLink}" data-image="{concat($bookID,',')}{util:eval-with-context($pathToFirstImage,$imgUrlContext,false())/../pagenumber/text()}">&lt; PREV</a>
-        <span id="currentfac">{util:eval-with-context($pathToFirstImage,$imgUrlContext,false())/../pagenumber/text()}</span>
+        <span id="currentfac">{library-functions:page-label(util:eval-with-context($pathToFirstImage,$imgUrlContext,false())/../pagenumber/text())}</span>
         <a id="next" class="faclink" href="{$image2Link}" data-image="{concat($bookID,',')}{util:eval-with-context(concat('$bookNode/',$imgUrl/pathToList/text(),'/',$imgUrl/pathToItem/text(),'[2]/pagenumber/text()'),$imgUrlContext,false())}">NEXT &gt;</a>
       </p>
     </div>
@@ -230,13 +230,13 @@ if ($nrOfImages ne 0) then
            {
             for $image at $pos in $images
             let $comma := if ($pos lt $nrOfImages) then ', ' else '.'
-            let $imageLink := <a href="{if (starts-with($image/facsimile/text(),'https')) then $image/facsimile/text() else concat($imgUrl/serverPath/text(),$image/facsimile/text())}" id="{concat($bookID,',',$image/pagenumber/text())}" data-image="{concat($bookID,',',$image/pagenumber/text())}" class="faclink{if ($isM($image)) then ' faclink-m' else ()}">{$image/pagenumber/text()}</a>
+            let $imageLink := <a href="{if (starts-with($image/facsimile/text(),'https')) then $image/facsimile/text() else concat($imgUrl/serverPath/text(),$image/facsimile/text())}" id="{concat($bookID,',',$image/pagenumber/text())}" data-image="{concat($bookID,',',$image/pagenumber/text())}" class="faclink{if ($isM($image)) then ' faclink-m' else ()}">{library-functions:page-label($image/pagenumber/text())}</a>
             return
                 ($imageLink,$comma)
            }
         </div>,
         library-book-view:getMarginaliaLink($node, $model),
-        if (admin-tools:userIsAdmin() eq true() and $bookNode//IIIF) then <span class="admin-tools-open-in-zone-tool"><span class="admin-tools-heading">Admin Tool: </span> <a id="page-to-open-link" href="tools/zone-coordinates-tool?pageID={$bookID},{$bookNode//page[1]/pagenumber/text()}">open page <span id="page-to-open">{$bookNode//page[1]/pagenumber/text()}</span> in the <span class="admin-tools-zone-tool-name">Zone coordinates tool</span></a></span> else ()
+        if (admin-tools:userIsAdmin() eq true() and $bookNode//IIIF) then <span class="admin-tools-open-in-zone-tool"><span class="admin-tools-heading">Admin Tool: </span> <a id="page-to-open-link" href="tools/zone-coordinates-tool?pageID={$bookID},{$bookNode//page[1]/pagenumber/text()}">open page <span id="page-to-open">{library-functions:page-label($bookNode//page[1]/pagenumber/text())}</span> in the <span class="admin-tools-zone-tool-name">Zone coordinates tool</span></a></span> else ()
     ))
 else ()
 };
@@ -297,6 +297,7 @@ if (request:get-parameter("view","") eq "book") then
     let $localOrIIIF := if (starts-with(util:eval-with-context($pathToImages,$imgUrlContext,false())/facsimile/text(),'https')) then "IIIF" else "local"
     
     let $pagenumberList := for $image in util:eval-with-context($pathToImages,$imgUrlContext,false()) return $image/pagenumber/text()
+    let $labelList := for $p in $pagenumberList return library-functions:page-label($p)
     let $facsmileList := 
         for $image in util:eval-with-context($pathToImages,$imgUrlContext,false()) 
         let $imagePath := if (starts-with($image/facsimile/text(),'https')) then $image/facsimile/text() else concat($imgUrl/serverPath/text(),$image/facsimile/text())
@@ -311,6 +312,8 @@ if (request:get-parameter("view","") eq "book") then
     return
         if ($component eq "tmpPagenumbers") then
            concat("'",string-join($pagenumberList,','),"'")
+        else if ($component eq "tmpLabels") then
+           concat("'",string-join($labelList,','),"'")
         else if ($component eq "tmpLinks") then
            string-join($facsmileList,',')
         (: TO BE CHANGED :)

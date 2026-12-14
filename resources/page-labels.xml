@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Display names for page labels taken from image file names.
+     Keys match case-insensitively; a trailing number is kept:
+     flyleafrecto2 -> "flyleaf recto 2". Labels without an entry are shown as they are. -->
+<labels>
+    <label key="contents">contents</label>
+    <label key="insidecover">inside cover</label>
+    <label key="halftitle">half-title</label>
+    <label key="tp">title page</label>
+    <label key="titlepage">title page</label>
+    <label key="backcover">back cover</label>
+    <label key="flyleafrecto">flyleaf recto</label>
+    <label key="flyleafverso">flyleaf verso</label>
+    <label key="sectiontitle">section title</label>
+    <label key="backflyleaf">back flyleaf</label>
+    <label key="backflyleafrecto">back flyleaf recto</label>
+    <label key="insidebackcover">inside back cover</label>
+    <label key="frontispiecetissue">frontispiece tissue</label>
+    <label key="frontispiececaption">frontispiece caption</label>
+    <label key="translatedworks">translated works</label>
+    <label key="limitationpage">limitation page</label>
+    <label key="copyrightpage">copyright page</label>
+    <label key="illustrationslist">illustrations list</label>
+    <label key="photographslist">photographs list</label>
+    <label key="slipcasefront">slipcase front</label>
+    <label key="slipcaseback">slipcase back</label>
+    <label key="publisheradvert">publisher advert</label>
+    <label key="summarycontents">summary contents</label>
+    <label key="sabatiniadvert">Sabatini advert</label>
+    <label key="dowlandtitle">Dowland title</label>
+    <label key="campianmusic">Campian music</label>
+    <label key="campianback">Campian back</label>
+    <label key="campiantitle">Campian title</label>
+</labels>

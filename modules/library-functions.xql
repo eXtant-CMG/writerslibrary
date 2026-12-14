@@ -21,6 +21,26 @@ declare function library-functions:furtherAuthorName($author as element()?) {
         $author/node()
 };
 
+declare variable $library-functions:page-labels := config:resolve("resources/page-labels.xml")/labels;
+
+(: Display name for a <pagenumber> value; the stored value stays the page's ID. :)
+declare function library-functions:page-label($nr as xs:string?) as xs:string {
+    let $nr := normalize-space($nr)
+    let $base := replace($nr, "\d+$", "")
+    let $label := $library-functions:page-labels/label[lower-case(@key) eq lower-case($base)]
+    return
+        if ($base ne "" and exists($label)) then
+            normalize-space($label || " " || substring($nr, string-length($base) + 1))
+        else $nr
+};
+
+(: Page reference in running text: "p." only for numbered pages (arabic, roman, or with r/v). :)
+declare function library-functions:page-ref($nr as xs:string?) as xs:string {
+    if (matches(normalize-space($nr), "^(\d+[rv]?|[ivxlc]+[rv]?)$", "i"))
+    then "p. " || library-functions:page-label($nr)
+    else library-functions:page-label($nr)
+};
+
 (: 
  : This module contains functions that are used by library-book-view.xql, library-browse.xql and
  : search.xql. All three of these views need a function that constructs the bibliography, for instance.
@@ -361,7 +381,7 @@ declare function library-functions:getEntryChips($book as element(), $highlight 
         for $page at $pos in $pages
         let $nr := normalize-space($page/pagenumber[1])
         return (if ($pos gt 1) then ", " else (),
-                <a href="../{$bookID}/index.html?page={replace($nr, ' ', '-_-')}">{$nr}</a>)
+                <a href="../{$bookID}/index.html?page={replace($nr, ' ', '-_-')}">{library-functions:page-label($nr)}</a>)
     }
     let $chips := (
         if (exists($propFields)) then
@@ -476,7 +496,7 @@ let $imgUrl := $configDoc//imgUrl/serverPath/text()
 let $xsl := doc($config:app-root || "/resources/xslt/library-search-results-readingtraces.xsl")
 
 return
-    <div><a style="text-decoration:none;" href="../../{$libraryID}/{$bookID}/index.html?page={$pagenumber}&amp;zone={$zone/number/text()}">{if ($author ne " " and $author ne "") then concat($author, if (ends-with($author, ".")) then " " else ". ") else ()}<i>{$title}{if ($subtitle ne "") then <span>: {$subtitle}</span> else ()}</i>, p. {$pagenumber}<br/>
+    <div><a style="text-decoration:none;" href="../../{$libraryID}/{$bookID}/index.html?page={$pagenumber}&amp;zone={$zone/number/text()}">{if ($author ne " " and $author ne "") then concat($author, if (ends-with($author, ".")) then " " else ". ") else ()}<i>{$title}{if ($subtitle ne "") then <span>: {$subtitle}</span> else ()}</i>, {library-functions:page-ref($pagenumber)}<br/>
       <table class="libraryrt">
         <tr>
             <td valign="top"><img src="{if (starts-with($zone/facsimile/text(),'https')) then "" else $imgUrl}{$zone/facsimile/text()}"/></td>

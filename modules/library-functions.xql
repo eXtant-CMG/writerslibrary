@@ -27,7 +27,7 @@ declare variable $library-functions:page-labels := config:resolve("resources/pag
 declare function library-functions:page-label($nr as xs:string?) as xs:string {
     let $nr := normalize-space($nr)
     let $base := replace($nr, "\d+$", "")
-    let $label := $library-functions:page-labels/label[@key eq lower-case($base)]
+    let $label := $library-functions:page-labels/label[lower-case(@key) eq lower-case($base)]
     return
         if ($base ne "" and exists($label)) then
             normalize-space($label || " " || substring($nr, string-length($base) + 1))

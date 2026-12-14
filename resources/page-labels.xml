@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Display names for page labels taken from image file names.
+     A trailing number is kept: flyleafrecto2 -> "flyleaf recto 2".
+     Labels without an entry are shown as they are. -->
+<labels>
+    <label key="insidecover">inside cover</label>
+    <label key="halftitle">half-title</label>
+    <label key="titlepage">title page</label>
+    <label key="backcover">back cover</label>
+    <label key="flyleafrecto">flyleaf recto</label>
+    <label key="flyleafverso">flyleaf verso</label>
+    <label key="sectiontitle">section title</label>
+</labels>

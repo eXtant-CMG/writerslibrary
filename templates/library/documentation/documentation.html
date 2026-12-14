@@ -375,6 +375,7 @@
 &lt;/module&gt;</code></pre></div>
 
 <p>The <code>&lt;module&gt;</code> element with the attribute <code>type</code> set to <code>"pages"</code> contains the details of individual pages within the book. Each <code>&lt;page&gt;</code> element includes a <code>&lt;pagenumber&gt;</code> and a <code>&lt;facsimile&gt;</code>. The <code>&lt;pagenumber&gt;</code> element specifies the page number or identifier (e.g., "cover", "tp" for title page), while the <code>&lt;facsimile&gt;</code> element provides a reference to an image file of the page, which can be a local file path or a IIIF image URL (see the "Including Images" section).</p>
+<p>Labels such as <code>insidecover</code> or <code>flyleafrecto2</code> are shown with a readable name ("inside cover", "flyleaf recto 2") wherever pages are listed. The names are set in <code>resources/page-labels.xml</code>; the stored <code>&lt;pagenumber&gt;</code> stays unchanged, because it identifies the page in links and in the zone tool.</p>
 
 <p>A page can have one or more reading traces, which are encoded within <code>&lt;zone&gt;</code> elements. Each <code>&lt;zone&gt;</code> element represents an individual reading trace, with several sub-elements to provide detailed information.</p>
 

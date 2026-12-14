@@ -27,6 +27,7 @@
     };
     
     var tmpFacs = <span data-template="library-book-view:getJS" data-template-component="tmpPagenumbers"/>;
+    var tmpLabels = <span data-template="library-book-view:getJS" data-template-component="tmpLabels"/>.split(',');
     var tmpLinks = [ <span data-template="library-book-view:getJS" data-template-component="tmpLinks"/> ];
     
     $('.faclink').click(function(){
@@ -125,8 +126,8 @@
     var nextDataImageAttValue = <span data-template="library-book-view:getJS" data-template-component="bookID"/> + ',' + tmpFacsArray[position + 1]
     var prevDataImageAttValue = <span data-template="library-book-view:getJS" data-template-component="bookID"/> + ',' + tmpFacsArray[position - 1]
     
-    $('#currentfac').text(prettylink[0].split(',').pop());
-    $('#page-to-open').text(prettylink[0].split(',').pop());
+    $('#currentfac').text(tmpLabels[position]);
+    $('#page-to-open').text(tmpLabels[position]);
     var newUrl = 'tools/zone-coordinates-tool?pageID=' + <span data-template="library-book-view:getJS" data-template-component="bookID"/> + ',' + prettylink[0].split(',').pop().replace(' ', '-_-');
     $('#page-to-open-link').attr('href', newUrl);
     

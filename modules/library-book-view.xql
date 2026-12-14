@@ -73,7 +73,7 @@ declare function library-book-view:hasScans($bookNode as node()?) as xs:boolean 
 
 (: Book page top: bibliography and IIIF link. Reading history and
    provenance live in the panels (getPanels). Without scans, a Shadow / No scan
-   cover goes next to the citation. :)
+   cover goes next to the citation; shadow books with scans get the band and a tag. :)
 declare function library-book-view:getCitation($node as node(), $model as map(*)) {
 let $bookNode := library-book-view:getBookNode(request:get-parameter("bookID",""))
 let $isSL := $bookNode/@type eq "SL"
@@ -82,7 +82,13 @@ let $citation := (
     library-book-view:iiifLink($bookNode)
 )
 return
-    if (library-book-view:hasScans($bookNode)) then <span>{$citation}</span>
+    if (library-book-view:hasScans($bookNode)) then
+        if ($isSL) then
+            <div class="book-head-SL book-head-SL-scans">
+                <span class="shadowtag" title="Shadow library: not extant; the writer is known or believed to have read it.">Shadow</span>
+                <div class="book-head-text">{$citation}</div>
+            </div>
+        else <span>{$citation}</span>
     else
         <div class="book-head-noscan{if ($isSL) then ' book-head-SL' else ()}">
             {if ($isSL) then <span class="shadowcover"><span class="shadowlabel">Shadow</span></span>
